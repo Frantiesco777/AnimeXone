@@ -1,0 +1,419 @@
+/* ==========================================================================
+   RESET
+========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ==========================================================================
+   BODY
+========================================================================== */
+
+body {
+    min-height: 100vh;
+    background: url('./imagens/backgrand_anime.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   HEADER
+========================================================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 81, 0, 0.2);
+}
+
+.logo {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   MENU
+========================================================================== */
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navegacao a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navegacao a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #ff5100;
+    transition: 0.3s ease;
+}
+
+.navegacao a:hover {
+    color: #ff5100;
+}
+
+.navegacao a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   BOTÃO LOGIN
+========================================================================== */
+
+.botao_login {
+    background: linear-gradient(135deg, #ff5100, #ff7b00);
+    border: none;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 81, 0, 0.3);
+}
+
+.botao_login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 81, 0, 0.5);
+}
+
+/* ==========================================================================
+   WRAPPER
+========================================================================== */
+
+.wrapper {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.wrapper.active-popup,
+.wrapper.active,
+.wrapper.active-reset {
+    display: flex;
+}
+
+/* ==========================================================================
+   FORM BOX
+========================================================================== */
+
+.form-box {
+    position: relative;
+    width: 420px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 81, 0, 0.2);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(255, 81, 0, 0.1);
+
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+    transition: 0.3s ease;
+    display: none;
+}
+
+/* LOGIN */
+
+.wrapper.active-popup .form-box.login {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* REGISTER */
+
+.wrapper.active .form-box.register {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* RESET */
+
+.wrapper.active-reset .form-box.reset-password {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   FECHAR
+========================================================================== */
+
+.icon-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.icon-close:hover {
+    color: #ff5100;
+    transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   TÍTULO
+========================================================================== */
+
+.form-box h2 {
+    text-align: center;
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   INPUT BOX
+========================================================================== */
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin: 28px 0;
+}
+
+.input-box input {
+    width: 100%;
+    height: 55px;
+    background: #1f1f1f;
+    border: 2px solid #2d2d2d;
+    outline: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    padding: 0 45px 0 15px;
+    transition: 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: #ff5100;
+    box-shadow: 0 0 12px rgba(255, 81, 0, 0.2);
+}
+
+.input-box label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none;
+    transition: 0.3s ease;
+    background: transparent;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -10px;
+    left: 12px;
+    font-size: 12px;
+    color: #ff5100;
+    background: #141414;
+    padding: 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff5100;
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   REMEMBER
+========================================================================== */
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #bbb;
+    font-size: 14px;
+    margin-top: -10px;
+}
+
+.remember-forgot a {
+    color: #ff5100;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   BOTÕES
+========================================================================== */
+
+.btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff5100, #ff7b00);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 81, 0, 0.25);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 81, 0, 0.45);
+}
+
+/* ==========================================================================
+   LOGIN REGISTER
+========================================================================== */
+
+.login-register {
+    margin-top: 25px;
+    text-align: center;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.login-register a {
+    color: #ff5100;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   ALERTAS
+========================================================================== */
+
+.msg-erro,
+.msg-sucesso {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 22px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 99999;
+    animation: fadeDown 0.4s ease;
+    min-width: 320px;
+    text-align: center;
+}
+
+.msg-erro {
+    background: linear-gradient(135deg, #ff2b2b, #c62828);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.msg-sucesso {
+    background: linear-gradient(135deg, #00c853, #2e7d32);
+    box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES
+========================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVO
+========================================================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .navegacao {
+        gap: 15px;
+    }
+
+    .navegacao a {
+        display: none;
+    }
+
+    .form-box {
+        width: 92%;
+        padding: 30px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,110 @@
+/* estilo-site.css */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: rgb(25, 25, 30); /* fundo escuro RGB */
+  color: #eee;
+  margin: 0;
+  padding: 0;
+}
+
+.nome {
+  background-color: rgb(35, 35, 40); /* tom próximo do fundo, mas mais claro */
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #ff6600;
+}
+
+.nome h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: #ff6600;
+}
+
+nav.assistindo,
+nav {
+  margin: 20px 15px 10px;
+}
+
+nav h2,
+.titulo-sessao {
+  color: #ff6600;
+  font-weight: bold;
+  border-bottom: 2px solid #ff6600;
+  padding-bottom: 5px;
+  margin: 15px;
+}
+
+.animes_assistindo,
+.animes-em-breve {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 0 15px 30px;
+  justify-content: center;
+}
+
+.anime-item {
+  width: 22%;
+  background-color: rgb(40, 40, 50); /* fundo mais claro para destaque */
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(255, 102, 0, 0.7);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.anime-item:hover {
+  transform: scale(1.05);
+}
+
+.anime-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid #ff6600;
+}
+
+.anime-link {
+  display: block;
+  padding: 10px 0;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.anime-link:hover {
+  text-decoration: underline;
+}
+
+.anime-detalhes {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #1e1e1e;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.anime-detalhes img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.anime-detalhes a {
+  color: #00d8ff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.anime-detalhes a:hover {
+  text-decoration: underline;
+  color: #00ffff;
+}
+

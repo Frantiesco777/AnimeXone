@@ -1,0 +1,197 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    padding:30px;
+}
+
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.titulo{
+    font-size:32px;
+    color:#ffcc00;
+    font-weight:bold;
+}
+
+.botoes-topo{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    background:#ffcc00;
+    color:#000;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#e6b800;
+    transform:translateY(-2px);
+}
+
+.btn-danger{
+    background:#d32f2f;
+    color:#fff;
+}
+
+.btn-danger:hover{
+    background:#b71c1c;
+}
+
+.msg{
+    padding:14px;
+    border-radius:8px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.success{
+    background:#1b5e20;
+}
+
+.error{
+    background:#b71c1c;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.box{
+    background:#1b1b1b;
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 0 20px rgba(255,204,0,.08);
+}
+
+.box h2{
+    color:#ffcc00;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.card{
+    display:flex;
+    gap:15px;
+    background:#262626;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:18px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:scale(1.01);
+    box-shadow:0 0 15px rgba(255,204,0,.15);
+}
+
+.poster{
+    width:120px;
+    height:170px;
+    object-fit:cover;
+    background:#000;
+}
+
+.info{
+    flex:1;
+    padding:12px;
+}
+
+.nome{
+    font-size:18px;
+    font-weight:bold;
+    color:#ffcc00;
+    margin-bottom:8px;
+}
+
+.detalhes{
+    font-size:14px;
+    line-height:1.6;
+    color:#ccc;
+}
+
+.acoes{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+}
+
+input[type=number]{
+    width:90px;
+    padding:8px;
+    border:none;
+    border-radius:6px;
+    background:#333;
+    color:#fff;
+}
+
+button{
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-add{
+    background:#ffcc00;
+    color:#000;
+}
+
+.btn-add:hover{
+    background:#e6b800;
+}
+
+.btn-remove{
+    background:#d32f2f;
+    color:#fff;
+}
+
+.btn-remove:hover{
+    background:#b71c1c;
+}
+
+.temp-btn{
+    background:#444;
+    color:#fff;
+}
+
+.temp-btn:hover{
+    background:#666;
+}
+
+@media(max-width:1000px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        flex-direction:column;
+    }
+
+    .poster{
+        width:100%;
+        height:300px;
+    }
+}
