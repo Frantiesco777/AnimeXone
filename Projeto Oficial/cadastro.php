@@ -2,9 +2,9 @@
 session_start();
 
 /*
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 | PROTEÇÃO ADMIN
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 */
 
 if (
@@ -21,9 +21,9 @@ require_once("conexao.php");
 $mensagem = '';
 
 /*
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 | CRIAR PASTA DE UPLOAD
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 */
 
 $pastaUploads = "uploads/";
@@ -33,9 +33,9 @@ if (!is_dir($pastaUploads)) {
 }
 
 /*
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 | CADASTRO
-|--------------------------------------------------------------------------
+|------------------------------------------------------------------
 */
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
@@ -52,16 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
     $diretor        = trim($_POST['diretor'] ?? '');
 
     /*
-    |--------------------------------------------------------------------------
+    |------------------------------------------------------------------
     | UPLOAD DA IMAGEM
-    |--------------------------------------------------------------------------
+    |------------------------------------------------------------------
     */
 
     $imagem = '';
 
     if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] === 0) {
 
-        $arquivoTmp = $_FILES['imagem']['tmp_name'];
+        $arquivoTmp  = $_FILES['imagem']['tmp_name'];
         $nomeArquivo = $_FILES['imagem']['name'];
 
         $extensao = strtolower(pathinfo($nomeArquivo, PATHINFO_EXTENSION));
@@ -92,9 +92,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
     if (!empty($nome) && !empty($tipo) && !empty($imagem)) {
 
         /*
-        |--------------------------------------------------------------------------
+        |------------------------------------------------------------------
         | VERIFICAÇÃO DUPLICADA
-        |--------------------------------------------------------------------------
+        |------------------------------------------------------------------
         */
 
         if ($tipo === "Anime") {
@@ -108,10 +108,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
         $stmtCheck = $conexao->prepare($sqlCheck);
 
-        if (!$stmtCheck) {
-            die("Erro no prepare da verificação: " . $conexao->error);
-        }
-
         $stmtCheck->bind_param("s", $nome);
 
         $stmtCheck->execute();
@@ -120,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
         if ($stmtCheck->num_rows > 0) {
 
-            $mensagem = ucfirst($tipo) . " com esse nome já está cadastrado.";
+            $mensagem = ucfirst($tipo) . " já cadastrado.";
 
             $stmtCheck->close();
 
@@ -129,9 +125,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
             $stmtCheck->close();
 
             /*
-            |--------------------------------------------------------------------------
+            |------------------------------------------------------------------
             | CADASTRO ANIME
-            |--------------------------------------------------------------------------
+            |------------------------------------------------------------------
             */
 
             if ($tipo === "Anime") {
@@ -146,9 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
                 $stmt1->bind_param("sss", $nome, $imagem, $genero);
 
-                if (!$stmt1->execute()) {
-                    die("Erro ao inserir anime: " . $stmt1->error);
-                }
+                $stmt1->execute();
 
                 $anime_id = $stmt1->insert_id;
 
@@ -188,14 +182,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
                 $stmt2->close();
 
                 $mensagem = "Anime cadastrado com sucesso!";
-
-                $_POST = [];
             }
 
             /*
-            |--------------------------------------------------------------------------
+            |------------------------------------------------------------------
             | CADASTRO FILME
-            |--------------------------------------------------------------------------
+            |------------------------------------------------------------------
             */
 
             elseif ($tipo === "Filme") {
@@ -237,8 +229,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
                     $mensagem = "Filme cadastrado com sucesso!";
 
-                    $_POST = [];
-
                 } else {
 
                     $mensagem = "Erro ao cadastrar filme.";
@@ -246,12 +236,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
                 $stmt->close();
             }
+
+            $_POST = [];
         }
 
     } else {
 
         if (empty($mensagem)) {
-            $mensagem = "Preencha todos os campos obrigatórios.";
+            $mensagem = "Preencha os campos obrigatórios.";
         }
     }
 }
@@ -264,120 +256,331 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
 
 <meta charset="UTF-8">
 
-<title>Cadastrar Anime ou Filme</title>
+<title>Painel de Cadastro</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 
-body{
-    font-family: Arial, sans-serif;
-    background: #121212;
-    color: #eee;
-    padding: 20px;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
+
+body{
+    font-family:Arial;
+    background:
+    radial-gradient(circle at top,#2b1800,#0d0d12 50%);
+    color:white;
+    min-height:100vh;
+    padding:30px;
+}
+
+/* =========================
+   BOX
+========================= */
 
 .box{
-    max-width: 700px;
-    margin: auto;
-    background: #222;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+    max-width:850px;
+    margin:auto;
+    background:rgba(20,20,30,0.95);
+    border:1px solid rgba(255,180,0,0.15);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:
+    0 0 40px rgba(255,180,0,0.08),
+    0 0 100px rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
 }
+
+/* =========================
+   TOPO
+========================= */
+
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:35px;
+    flex-wrap:wrap;
+}
+
+.grupo-topo{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+/* =========================
+   BOTÃO BASE
+========================= */
+
+.btn-topo{
+    position:relative;
+    padding:13px 22px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:15px;
+    overflow:hidden;
+    transition:0.35s;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+}
+
+.btn-topo::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.08);
+    opacity:0;
+    transition:0.3s;
+}
+
+.btn-topo:hover::before{
+    opacity:1;
+}
+
+.btn-topo:hover{
+    transform:translateY(-3px) scale(1.04);
+}
+
+/* =========================
+   CATÁLOGO
+========================= */
+
+.btn-catalogo{
+    background:
+    linear-gradient(
+        135deg,
+        #00bfff,
+        #0066ff
+    );
+
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(0,102,255,0.25);
+}
+
+.btn-catalogo:hover{
+    box-shadow:
+    0 0 30px rgba(0,102,255,0.5);
+}
+
+/* =========================
+   CATÁLOGO MANGÁS
+========================= */
+
+.btn-mangas{
+    background:
+    linear-gradient(
+        135deg,
+        #ff00c8,
+        #7b00ff
+    );
+
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(140,0,255,0.25);
+}
+
+.btn-mangas:hover{
+    box-shadow:
+    0 0 30px rgba(140,0,255,0.5);
+}
+
+/* =========================
+   CADASTRAR MANGÁ
+========================= */
+
+.btn-cadastrar{
+    background:
+    linear-gradient(
+        135deg,
+        #ffcc00,
+        #ff7b00
+    );
+
+    color:#000;
+
+    box-shadow:
+    0 0 20px rgba(255,170,0,0.25);
+}
+
+.btn-cadastrar:hover{
+    box-shadow:
+    0 0 30px rgba(255,170,0,0.45);
+}
+
+/* =========================
+   SAIR
+========================= */
+
+.btn-sair{
+    background:
+    linear-gradient(
+        135deg,
+        #ff3d3d,
+        #a80000
+    );
+
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(255,0,0,0.2);
+}
+
+.btn-sair:hover{
+    box-shadow:
+    0 0 30px rgba(255,0,0,0.45);
+}
+
+/* =========================
+   TITULO
+========================= */
 
 h1{
-    text-align: center;
-    color: #ffcc00;
-    margin-bottom: 20px;
+    text-align:center;
+    margin-bottom:35px;
+    font-size:2.5rem;
+    background:linear-gradient(to right,#ffcc00,#ff7b00);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 
+/* =========================
+   FORM
+========================= */
+
 label{
-    display: block;
-    margin-top: 14px;
-    font-weight: bold;
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    color:#ffcc66;
+    font-weight:bold;
 }
 
 input,
 select,
-button,
 textarea{
-    width: 100%;
-    padding: 10px;
-    margin-top: 6px;
-    border-radius: 6px;
-    border: none;
-    outline: none;
-    background: #333;
-    color: #fff;
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:#1b1b29;
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    box-shadow:0 0 15px rgba(255,180,0,0.3);
+    background:#202033;
 }
 
 textarea{
-    resize: vertical;
+    resize:vertical;
 }
 
 button{
-    background: #ffcc00;
-    color: #000;
-    cursor: pointer;
-    font-weight: bold;
-    margin-top: 25px;
-    transition: 0.3s;
+    width:100%;
+    margin-top:35px;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    background:
+    linear-gradient(135deg,#ffcc00,#ff7b00);
+    color:#000;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
 }
 
 button:hover{
-    background: #e6b800;
+    transform:scale(1.02);
+    box-shadow:0 0 25px rgba(255,180,0,0.35);
 }
 
-.mensagem{
-    margin-top: 15px;
-    background: #333;
-    padding: 12px;
-    border-radius: 6px;
-    text-align: center;
-    color: #fff;
-}
-
-.topo{
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.btn-topo{
-    background: #ffcc00;
-    color: #000;
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.btn-topo:hover{
-    background: #e6b800;
-}
+/* =========================
+   PREVIEW
+========================= */
 
 .preview-container{
-    margin-top: 15px;
-    display: flex;
-    justify-content: center;
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
 }
 
 .preview{
-    width: 320px;
-    height: 452px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 3px solid #ffcc00;
-    display: none;
-    background: #111;
+    width:260px;
+    height:370px;
+    object-fit:cover;
+    border-radius:18px;
+    border:3px solid #ffb400;
+    display:none;
+    background:#111;
+    box-shadow:0 0 25px rgba(255,180,0,0.25);
 }
 
 .info-imagem{
-    margin-top: 8px;
-    color: #aaa;
-    font-size: 14px;
+    margin-top:8px;
+    color:#999;
+    font-size:14px;
+}
+
+/* =========================
+   MENSAGEM
+========================= */
+
+.mensagem{
+    margin-bottom:25px;
+    padding:16px;
+    border-radius:12px;
+    background:#1f1f2b;
+    color:#ffcc66;
+    text-align:center;
+    border:1px solid rgba(255,180,0,0.2);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:700px){
+
+    body{
+        padding:15px;
+    }
+
+    .box{
+        padding:20px;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+
+    .topo{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .grupo-topo{
+        width:100%;
+    }
+
+    .btn-topo{
+        text-align:center;
+        width:100%;
+    }
 }
 
 </style>
@@ -390,23 +593,35 @@ button:hover{
 
     <div class="topo">
 
-        <a href="catalago.php" class="btn-topo">
-            Catálogo
-        </a>
+        <div class="grupo-topo">
 
-        <a href="logout.php" class="btn-topo">
-            Sair
+            <a href="catalago.php" class="btn-topo btn-catalogo">
+                🎬 Catálogo
+            </a>
+
+            <a href="mangaxone.php" class="btn-topo btn-mangas">
+                📚 Catálogo - Mangás
+            </a>
+
+            <a href="add_manga.php" class="btn-topo btn-cadastrar">
+                ✨ Cadastrar Mangá
+            </a>
+
+        </div>
+
+        <a href="logout.php" class="btn-topo btn-sair">
+            🚪 Sair
         </a>
 
     </div>
 
-    <h1>Cadastro de Animes e Filmes</h1>
+    <h1>Painel de Cadastro</h1>
 
     <?php if (!empty($mensagem)): ?>
 
-        <p class="mensagem">
+        <div class="mensagem">
             <?= htmlspecialchars($mensagem) ?>
-        </p>
+        </div>
 
     <?php endif; ?>
 
@@ -419,7 +634,7 @@ button:hover{
             name="nome"
             required>
 
-        <label>Imagem 640 x 904*</label>
+        <label>Imagem*</label>
 
         <input
             type="file"
@@ -429,7 +644,7 @@ button:hover{
             required>
 
         <div class="info-imagem">
-            Proporção recomendada: 640 x 904
+            Recomendado: 640 x 904
         </div>
 
         <div class="preview-container">
@@ -468,7 +683,9 @@ button:hover{
 
         <select name="tipo" required>
 
-            <option value="">Selecione</option>
+            <option value="">
+                Selecione
+            </option>
 
             <option value="Anime">
                 Anime
@@ -507,7 +724,7 @@ button:hover{
             max="2100">
 
         <button type="submit">
-            Cadastrar
+            ✨ Cadastrar
         </button>
 
     </form>

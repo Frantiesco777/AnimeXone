@@ -62,67 +62,26 @@ if (isset($_SESSION['usuario']['id'])) {
 
 <head>
 
-<meta charset="UTF-8" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>AnimeXone</title>
 
 <link rel="stylesheet" href="estilo-site.css">
 
+<!-- CROPPER -->
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css"
+/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
 <style>
 
-.search-bar {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.search-bar input {
-    width: 260px;
-    padding: 10px 40px 10px 14px;
-    border-radius: 8px;
-    border: 1px solid #444;
-    background: #1f1f1f;
-    color: #fff;
-    outline: none;
-}
-
-.search-bar button {
-    position: absolute;
-    right: 8px;
-    background: transparent;
-    border: none;
-    color: #fbc02d;
-    cursor: pointer;
-    font-size: 18px;
-}
-
-#searchResults {
-    position: absolute;
-    top: 50px;
-    left: 0;
-    width: 100%;
-    background: #1f1f1f;
-    border: 1px solid #333;
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 9999;
-    display: none;
-}
-
-#searchResults li {
-    list-style: none;
-    padding: 12px;
-    cursor: pointer;
-    transition: 0.2s;
-    border-bottom: 1px solid #2c2c2c;
-}
-
-#searchResults li:hover {
-    background: #fbc02d;
-    color: #000;
-}
+/* ========================= */
+/* PERFIL */
+/* ========================= */
 
 .user-profile {
     position: relative;
@@ -153,7 +112,7 @@ if (isset($_SESSION['usuario']['id'])) {
     padding: 15px;
     display: none;
     box-shadow: 0 0 10px rgba(0,0,0,0.5);
-    z-index: 999;
+    z-index: 9999;
 }
 
 .user-profile.active .user-submenu {
@@ -165,6 +124,10 @@ if (isset($_SESSION['usuario']['id'])) {
     color: #ccc;
     word-break: break-word;
 }
+
+/* ========================= */
+/* BOTÕES */
+/* ========================= */
 
 .btn-logout,
 .btn-edit-profile {
@@ -196,11 +159,9 @@ if (isset($_SESSION['usuario']['id'])) {
     background: #f9a825;
 }
 
-/*
-|--------------------------------------------------------------------------
-| MODAL
-|--------------------------------------------------------------------------
-*/
+/* ========================= */
+/* MODAL */
+/* ========================= */
 
 .modal {
     display: none;
@@ -253,14 +214,26 @@ if (isset($_SESSION['usuario']['id'])) {
     cursor: pointer;
 }
 
-.preview-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-top: 15px;
-    border: 3px solid #fbc02d;
+/* ========================= */
+/* CROPPER */
+/* ========================= */
+
+.crop-container{
+    width:100%;
+    max-height:400px;
+    overflow:hidden;
+    margin-top:15px;
+    border-radius:12px;
 }
+
+.preview-image{
+    max-width:100%;
+    display:block;
+}
+
+/* ========================= */
+/* BOTÃO SALVAR */
+/* ========================= */
 
 .btn-save-profile {
     margin-top: 20px;
@@ -276,6 +249,71 @@ if (isset($_SESSION['usuario']['id'])) {
 
 .btn-save-profile:hover {
     background: #f9a825;
+}
+
+/* ========================= */
+/* BUSCA */
+/* ========================= */
+
+.form-busca{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-left:20px;
+}
+
+.input-busca{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    background:#2a2a2a;
+    color:white;
+    width:220px;
+}
+
+.input-busca::placeholder{
+    color:#aaa;
+}
+
+.btn-busca{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    background:#fbc02d;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-busca:hover{
+    background:#f9a825;
+}
+
+/* ========================= */
+/* BOTÃO MANGÁXONE */
+/* ========================= */
+
+.btn-mangaxone{
+    margin-left:auto;
+    background:linear-gradient(135deg,#ff6600,#fbc02d);
+    color:#000;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(255,102,0,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    white-space:nowrap;
+}
+
+.btn-mangaxone:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 18px rgba(255,102,0,0.7);
 }
 
 </style>
@@ -301,8 +339,7 @@ if (isset($_SESSION['usuario']['id'])) {
 <img
     src="<?= htmlspecialchars($usuario['imagem_perfil']) ?>"
     alt="Perfil"
-    class="user-image"
-    id="userImage">
+    class="user-image">
 
 <span>
     <?= htmlspecialchars($usuario['nome']) ?>
@@ -330,7 +367,9 @@ if (isset($_SESSION['usuario']['id'])) {
     type="button"
     class="btn-edit-profile"
     id="openEditProfile">
+
     Editar Perfil
+
 </button>
 
 <?php else: ?>
@@ -369,22 +408,29 @@ if (isset($_SESSION['usuario']['id'])) {
 
 </div>
 
-</div>
-
 <!-- BUSCA -->
 
-<div class="search-bar">
+<form action="buscar.php" method="GET" class="form-busca">
 
 <input
     type="text"
-    id="searchInput"
-    placeholder="Buscar anime ou filme...">
+    name="busca"
+    placeholder="Buscar anime..."
+    class="input-busca"
+    required
+>
 
-<button id="searchBtn">
+<button type="submit" class="btn-busca">
     🔍
 </button>
 
-<ul id="searchResults"></ul>
+</form>
+
+<!-- BOTÃO MANGÁXONE -->
+
+<a href="mangaxone.php" class="btn-mangaxone">
+    📚 MangáXone
+</a>
 
 </div>
 
@@ -435,10 +481,16 @@ if (isset($_SESSION['usuario']['id'])) {
     id="editImage"
     accept="image/*">
 
+<div class="crop-container">
+
 <img
     src="<?= htmlspecialchars($usuario['imagem_perfil']) ?>"
     class="preview-image"
     id="previewImage">
+
+</div>
+
+<input type="hidden" name="imagem_cortada" id="imagemCortada">
 
 <button type="submit" class="btn-save-profile">
     Salvar Alterações
@@ -452,145 +504,100 @@ if (isset($_SESSION['usuario']['id'])) {
 
 <script>
 
-/*
-|--------------------------------------------------------------------------
-| ABRIR E FECHAR MODAL
-|--------------------------------------------------------------------------
-*/
-
 const userProfile = document.getElementById('userProfile');
 
-userProfile.addEventListener('click', () => {
+userProfile.addEventListener('click', function(e) {
+
+    e.stopPropagation();
+
     userProfile.classList.toggle('active');
+});
+
+document.addEventListener('click', function(e) {
+
+    if (!userProfile.contains(e.target)) {
+
+        userProfile.classList.remove('active');
+    }
 });
 
 const modal = document.getElementById('editProfileModal');
 
 document
 .getElementById('openEditProfile')
-.addEventListener('click', () => {
+.addEventListener('click', function(e) {
+
+    e.stopPropagation();
 
     modal.style.display = 'flex';
+
+    userProfile.classList.remove('active');
 });
 
 document
 .getElementById('closeModal')
-.addEventListener('click', () => {
+.addEventListener('click', function() {
 
     modal.style.display = 'none';
 });
 
-window.addEventListener('click', (e) => {
+window.addEventListener('click', function(e) {
 
     if (e.target === modal) {
+
         modal.style.display = 'none';
     }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PREVIEW DA FOTO
-|--------------------------------------------------------------------------
-*/
+/* =========================
+   CROPPER
+========================= */
 
 const editImage = document.getElementById('editImage');
 const previewImage = document.getElementById('previewImage');
+const imagemCortada = document.getElementById('imagemCortada');
 
-editImage.addEventListener('change', function() {
+let cropper;
 
-    const file = this.files[0];
+editImage.addEventListener('change', function(e){
 
-    if (file) {
+    const file = e.target.files[0];
+
+    if(file){
 
         const reader = new FileReader();
 
-        reader.onload = function(e) {
-            previewImage.src = e.target.result;
+        reader.onload = function(event){
+
+            previewImage.src = event.target.result;
+
+            if(cropper){
+                cropper.destroy();
+            }
+
+            cropper = new Cropper(previewImage, {
+
+                aspectRatio: 1,
+                viewMode: 1,
+                dragMode: 'move',
+                autoCropArea: 1,
+                responsive: true,
+                cropBoxResizable: true,
+                cropBoxMovable: true,
+
+                crop(event){
+
+                    const canvas = cropper.getCroppedCanvas({
+                        width:300,
+                        height:300
+                    });
+
+                    imagemCortada.value = canvas.toDataURL("image/png");
+                }
+            });
         };
 
         reader.readAsDataURL(file);
-    }
-});
-
-/*
-|--------------------------------------------------------------------------
-| BUSCA
-|--------------------------------------------------------------------------
-*/
-
-const searchInput = document.getElementById('searchInput');
-const resultsBox = document.getElementById('searchResults');
-const searchBtn = document.getElementById('searchBtn');
-
-function performSearch(query) {
-
-    if (query.length < 2) {
-
-        resultsBox.style.display = 'none';
-        resultsBox.innerHTML = '';
-
-        return;
-    }
-
-    fetch('buscar.php?q=' + encodeURIComponent(query))
-
-    .then(response => response.json())
-
-    .then(data => {
-
-        resultsBox.innerHTML = '';
-
-        if (data.length === 0) {
-
-            resultsBox.style.display = 'none';
-
-            return;
-        }
-
-        data.forEach(item => {
-
-            const li = document.createElement('li');
-
-            li.textContent = item.nome + ' (' + item.tipo + ')';
-
-            li.onclick = () => {
-
-                if (item.tipo === 'Anime') {
-
-                    window.location.href =
-                        'anime.php?id=' + item.id;
-
-                } else {
-
-                    window.location.href =
-                        'filme.php?id=' + item.id;
-                }
-            };
-
-            resultsBox.appendChild(li);
-        });
-
-        resultsBox.style.display = 'block';
-    });
-}
-
-searchInput.addEventListener('input', () => {
-
-    performSearch(searchInput.value.trim());
-});
-
-searchBtn.addEventListener('click', () => {
-
-    performSearch(searchInput.value.trim());
-});
-
-document.addEventListener('click', (e) => {
-
-    if (
-        !searchInput.contains(e.target) &&
-        !resultsBox.contains(e.target)
-    ) {
-        resultsBox.style.display = 'none';
     }
 });
 

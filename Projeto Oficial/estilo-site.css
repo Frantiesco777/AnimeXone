@@ -1,110 +1,466 @@
-/* estilo-site.css */
+/* =========================================================
+   RESET
+========================================================= */
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: rgb(25, 25, 30); /* fundo escuro RGB */
-  color: #eee;
-  margin: 0;
-  padding: 0;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    background: rgb(18, 18, 24);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   HEADER / MENU
+========================================================= */
+
+header {
+    width: 100%;
+    background: #111;
+    border-bottom: 2px solid #ff6600;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.menu-container {
+    width: 100%;
+    padding: 15px 30px;
+}
+
+.navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.links-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.links-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    position: relative;
+}
+
+.links-menu a:hover {
+    color: #ff6600;
+}
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.dropdown {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #1c1c1c;
+    border: 1px solid #ff6600;
+    border-radius: 8px;
+    min-width: 180px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.submenu a {
+    padding: 12px;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+.submenu a:hover {
+    background: #ff6600;
+    color: #000;
+}
+
+.dropdown:hover .submenu {
+    display: flex;
+}
+
+/* =========================================================
+   PERFIL
+========================================================= */
+
+.user-profile {
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #1c1c1c;
+    padding: 8px 12px;
+    border-radius: 50px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.user-info:hover {
+    border-color: #ff6600;
+}
+
+.user-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff6600;
+}
+
+.user-submenu {
+    right: 0;
+    left: auto;
+    min-width: 240px;
+    padding: 12px;
+}
+
+.user-profile:hover .user-submenu {
+    display: flex;
+}
+
+.user-submenu p {
+    color: #bbb;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.btn-logout,
+.btn-edit-profile,
+.btn-save-profile {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout {
+    background: #ff3c3c;
+    color: #fff;
+}
+
+.btn-logout:hover {
+    background: #ff1f1f;
+}
+
+.btn-edit-profile,
+.btn-save-profile {
+    background: #ff6600;
+    color: #000;
+}
+
+.btn-edit-profile:hover,
+.btn-save-profile:hover {
+    background: #ff8533;
+}
+
+/* =========================================================
+   PESQUISA
+========================================================= */
+
+.search-bar {
+    position: relative;
+}
+
+.search-bar input {
+    width: 280px;
+    padding: 12px 45px 12px 14px;
+    border-radius: 10px;
+    border: 2px solid #333;
+    background: #1b1b1b;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-bar input:focus {
+    border-color: #ff6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.4);
+}
+
+.search-bar button {
+    position: absolute;
+    right: 6px;
+    top: 5px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: #ff6600;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-bar button:hover {
+    background: #ff8533;
+}
+
+#searchResults {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    background: #1b1b1b;
+    border: 1px solid #ff6600;
+    border-radius: 10px;
+    overflow: hidden;
+    display: none;
+    z-index: 9999;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+#searchResults li {
+    list-style: none;
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+#searchResults li:hover {
+    background: #ff6600;
+    color: #000;
+}
+
+/* =========================================================
+   TITULOS
+========================================================= */
+
 .nome {
-  background-color: rgb(35, 35, 40); /* tom próximo do fundo, mas mais claro */
-  padding: 20px;
-  text-align: center;
-  border-bottom: 2px solid #ff6600;
+    text-align: center;
+    padding: 30px 20px;
+    background: #1b1b1b;
+    border-bottom: 2px solid #ff6600;
 }
 
 .nome h1 {
-  margin: 0;
-  font-size: 2.5rem;
-  color: #ff6600;
+    font-size: 2.8rem;
+    color: #ff6600;
 }
 
-nav.assistindo,
-nav {
-  margin: 20px 15px 10px;
-}
-
-nav h2,
 .titulo-sessao {
-  color: #ff6600;
-  font-weight: bold;
-  border-bottom: 2px solid #ff6600;
-  padding-bottom: 5px;
-  margin: 15px;
+    font-size: 1.8rem;
+    margin: 35px 20px 20px;
+    color: #ff6600;
+    border-left: 5px solid #ff6600;
+    padding-left: 12px;
 }
+
+/* =========================================================
+   LISTA DE ANIMES/FILMES
+========================================================= */
 
 .animes_assistindo,
 .animes-em-breve {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 0 15px 30px;
-  justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+    padding: 20px;
 }
 
+/* =========================================================
+   CARD
+========================================================= */
+
 .anime-item {
-  width: 22%;
-  background-color: rgb(40, 40, 50); /* fundo mais claro para destaque */
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 0 8px rgba(255, 102, 0, 0.7);
-  transition: transform 0.3s ease;
-  text-align: center;
+    background: #1c1c24;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    border: 1px solid #2d2d2d;
 }
 
 .anime-item:hover {
-  transform: scale(1.05);
+    transform: translateY(-8px);
+    border-color: #ff6600;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.4);
 }
 
 .anime-item img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-bottom: 1px solid #ff6600;
+    width: 100%;
+    aspect-ratio: 640 / 904;
+    object-fit: cover;
+    display: block;
 }
 
 .anime-link {
-  display: block;
-  padding: 10px 0;
-  color: #ff6600;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.1rem;
+    display: block;
+    padding: 15px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .anime-link:hover {
-  text-decoration: underline;
+    color: #ff6600;
 }
 
+/* =========================================================
+   DETALHES
+========================================================= */
+
 .anime-detalhes {
-  max-width: 700px;
-  margin: 50px auto;
-  padding: 20px;
-  background: #1e1e1e;
-  color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.6);
-  text-align: center;
+    max-width: 900px;
+    margin: 50px auto;
+    background: #1c1c24;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
 }
 
 .anime-detalhes img {
-  width: 100%;
-  max-width: 300px;
-  border-radius: 10px;
-  margin: 20px 0;
+    width: 100%;
+    max-width: 320px;
+    border-radius: 14px;
+    margin: 20px auto;
+    display: block;
+    aspect-ratio: 640 / 904;
+    object-fit: cover;
+}
+
+.anime-detalhes h2 {
+    color: #ff6600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.anime-detalhes p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #ddd;
 }
 
 .anime-detalhes a {
-  color: #00d8ff;
-  font-weight: bold;
-  text-decoration: none;
-  transition: 0.3s;
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .anime-detalhes a:hover {
-  text-decoration: underline;
-  color: #00ffff;
+    text-decoration: underline;
 }
 
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.modal-content {
+    background: #1b1b1b;
+    padding: 30px;
+    border-radius: 18px;
+    width: 95%;
+    max-width: 500px;
+    position: relative;
+    border: 1px solid #ff6600;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #ff6600;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .navegacao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .links-menu {
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .search-bar input {
+        width: 100%;
+    }
+
+    .animes_assistindo,
+    .animes-em-breve {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .menu-container {
+        padding: 15px;
+    }
+
+    .nome h1 {
+        font-size: 2rem;
+    }
+
+    .titulo-sessao {
+        font-size: 1.4rem;
+    }
+
+    .anime-link {
+        font-size: 0.9rem;
+    }
+}
